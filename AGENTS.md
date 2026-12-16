@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture decisions
+- Keep the supplied FastAPI and Random Forest runtime separate; the TanStack UI consumes its `/api` contract so model inference and hardware ingestion stay in Python.
+- Keep the motor in procedural React Three Fiber scene code, with a stationary housing and an independently animated shaft so inspection never moves the machine.
+- Preserve the uploaded application under `machine-defect-prediction/` as source reference and exclude it from active app linting; its Vite frontend is not the TanStack client.

@@ -1,0 +1,2 @@
+# Only needed for HARDWARE MODE over MQTT
+paho-mqtt>=2.0,<3
