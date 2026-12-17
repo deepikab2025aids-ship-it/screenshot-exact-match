@@ -6,6 +6,7 @@ import {
   clearApiOrigin,
   normalizeBackendOrigin,
   saveApiOrigin,
+  storedApiOrigin,
 } from "@/lib/machine-api";
 
 interface ConnectBackendDialogProps {
@@ -29,7 +30,7 @@ export function ConnectBackendDialog({
 
   useEffect(() => {
     if (open) {
-      setAddress(currentOrigin);
+      setAddress(currentOrigin || storedApiOrigin());
       setError("");
     }
   }, [open, currentOrigin]);
@@ -99,12 +100,13 @@ export function ConnectBackendDialog({
             id="backend-address"
             value={address}
             onChange={(event) => setAddress(event.target.value)}
-            placeholder="http://localhost:8000"
+            placeholder="https://api.example.com"
             autoComplete="url"
             required
           />
           <p className="field-help">
-            Use the service origin; the dashboard checks its <code>/api/health</code> endpoint.
+            Use the HTTPS service origin; localhost is also allowed for development. The dashboard
+            checks its <code>/api/health</code> endpoint.
           </p>
           {error && (
             <p className="dialog-error" role="alert">

@@ -1,5 +1,9 @@
 export type ReadingOrigin = "hardware" | "simulation" | "unknown";
 
+export interface SourceTaggedReading {
+  source?: string | null;
+}
+
 const HARDWARE_SOURCES = new Set(["hardware", "http", "mqtt"]);
 
 export function classifyReadingSource(source: string | null | undefined): ReadingOrigin {
@@ -8,6 +12,14 @@ export function classifyReadingSource(source: string | null | undefined): Readin
   if (HARDWARE_SOURCES.has(normalized)) return "hardware";
   if (normalized === "simulation" || normalized === "sim") return "simulation";
   return "unknown";
+}
+
+export function isHardwareReading(reading: SourceTaggedReading | null | undefined): boolean {
+  return classifyReadingSource(reading?.source) === "hardware";
+}
+
+export function hardwareReadingsOnly<T extends SourceTaggedReading>(readings: T[]): T[] {
+  return readings.filter(isHardwareReading);
 }
 
 export function readActualRpm(value: unknown, origin: ReadingOrigin): number | null {

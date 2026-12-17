@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { classifyReadingSource, readActualRpm } from "../lib/machine-data";
+import {
+  classifyReadingSource,
+  hardwareReadingsOnly,
+  readActualRpm,
+} from "../lib/machine-data";
 
 describe("machine telemetry labels", () => {
   it("recognizes the supplied backend's hardware source values", () => {
@@ -11,6 +15,16 @@ describe("machine telemetry labels", () => {
   it("keeps simulator data separate from hardware telemetry", () => {
     expect(classifyReadingSource("simulation")).toBe("simulation");
     expect(classifyReadingSource(undefined)).toBe("unknown");
+  });
+
+  it("only allows explicitly hardware-sourced readings into sensor displays", () => {
+    const readings = [
+      { id: 1, source: "mqtt" },
+      { id: 2, source: "simulation" },
+      { id: 3 },
+    ];
+
+    expect(hardwareReadingsOnly(readings)).toEqual([{ id: 1, source: "mqtt" }]);
   });
 
   it("uses RPM as physical telemetry only when hardware supplied a valid number", () => {

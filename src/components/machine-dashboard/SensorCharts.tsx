@@ -67,10 +67,10 @@ export function SensorCharts({ readings, thresholds, online }: SensorChartsProps
     <section className="panel chart-panel" aria-labelledby="trends-title">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">RECENT HISTORY</p>
+          <p className="eyebrow">HARDWARE HISTORY</p>
           <h2 id="trends-title">Sensor trends</h2>
         </div>
-        <span className="subtle-caption">Latest backend readings</span>
+        <span className="subtle-caption">Only records labeled as hardware are shown</span>
       </div>
       <div className="sensor-chart-grid">
         {CHARTS.map(({ field, title, unit, color, format }) => {
@@ -84,7 +84,11 @@ export function SensorCharts({ readings, thresholds, online }: SensorChartsProps
               {chartData.length === 0 ? (
                 <div className="chart-empty">
                   <span className="chart-empty-line" />
-                  <p>{online ? "No readings recorded yet" : "Waiting for a connected API"}</p>
+                  <p>
+                    {online
+                      ? "No hardware readings found in the latest 40 records"
+                      : "Waiting for a connected API"}
+                  </p>
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height={154}>
