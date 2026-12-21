@@ -143,7 +143,7 @@ export function HistoryTable({
       <div className="history-footer">
         <span>
           {result
-            ? `${result.total.toLocaleString()} hardware readings found in the latest 200 matching records`
+            ? `${result.total.toLocaleString()} hardware readings found in the latest 200 matching service records`
             : "No hardware history loaded"}
         </span>
         <div className="pagination-controls">

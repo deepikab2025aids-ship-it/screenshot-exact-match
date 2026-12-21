@@ -132,6 +132,9 @@ export function ConnectBackendDialog({
             <code>FRONTEND_ORIGINS</code> allowlist.
           </span>
         </div>
+        <p className="field-help">
+          The deployed HTTPS API is prefilled. You can replace it with another service address at any time.
+        </p>
       </section>
     </div>
   );
