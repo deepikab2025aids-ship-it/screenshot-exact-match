@@ -310,3 +310,27 @@ export async function loadDashboard(
     status,
   };
 }
+
+export async function setMonitoring(origin: string, action: "start" | "stop"): Promise<void> {
+  const response = await fetch(`${apiBaseFromOrigin(origin)}/simulation/${action}`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) throw new Error("The monitoring command was not accepted.");
+}
+
+export async function downloadHistoryReport(origin: string): Promise<void> {
+  const response = await fetch(`${apiBaseFromOrigin(origin)}/reports/export`);
+  if (!response.ok) throw new Error("The report could not be downloaded.");
+  const blob = await response.blob();
+  const disposition = response.headers.get("content-disposition") ?? "";
+  const filename = /filename="([^"]+)"/i.exec(disposition)?.[1] ?? "sensor_history.csv";
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
+}
